@@ -1,0 +1,20 @@
+digraph Architecture {
+ graph [rankdir=TB,bgcolor="white",pad=.2,nodesep=.35,ranksep=.5];
+ node [shape=box,style="rounded,filled",fillcolor="white",fontname="DejaVu Sans",fontsize=11,color="#333333"];
+ edge [fontname="DejaVu Sans",fontsize=9];
+ Browser [label="Browser\nCustomer / Admin"];
+ subgraph cluster_app {label="BookStore Spring Boot process";fontname="DejaVu Sans";color="#777777";
+ Web [label="Web layer\nThymeleaf + ShopController + SecurityFilterChain"];
+ Services [label="Application services\nBookService + CheckoutService"];
+ Domain [label="Domain extension\nBook extends Product + BookCatalog"];
+ Salespoint [label="SalesPoint reusable modules\nCatalog / Inventory / Order / UserAccount / Accountancy"];
+ Web -> Services [label="DI / use cases"];
+ Services -> Domain;
+ Services -> Salespoint [label="public APIs"];
+ Domain -> Salespoint [label="inheritance"];
+ }
+ DB [label="H2 file database\n./data/bookstore.mv.db"];
+ Browser -> Web [label="HTTP / session / CSRF"];
+ Salespoint -> DB [label="Spring Data JPA / Hibernate"];
+ Domain -> DB [label="JPA mapping"];
+}

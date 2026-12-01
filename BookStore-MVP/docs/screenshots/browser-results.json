@@ -1,0 +1,79 @@
+{
+  "time": "2026-11-27T06:22:01.729Z",
+  "checks": [
+    {
+      "name": "GET /books",
+      "result": "PASS"
+    },
+    {
+      "name": "6 seeded books",
+      "result": "PASS"
+    },
+    {
+      "name": "author search",
+      "result": "PASS"
+    },
+    {
+      "name": "GET /books",
+      "result": "PASS"
+    },
+    {
+      "name": "GET /books/bd39819d-0dc3-435f-a7c6-6f961fdb0123",
+      "result": "PASS"
+    },
+    {
+      "name": "initial Clean Code stock 12",
+      "result": "PASS"
+    },
+    {
+      "name": "cart contains 2 books",
+      "result": "PASS"
+    },
+    {
+      "name": "checkout completed",
+      "result": "PASS"
+    },
+    {
+      "name": "GET /books/bd39819d-0dc3-435f-a7c6-6f961fdb0123",
+      "result": "PASS"
+    },
+    {
+      "name": "stock reduced to 10",
+      "result": "PASS"
+    },
+    {
+      "name": "customer denied admin",
+      "result": "PASS"
+    },
+    {
+      "name": "GET /admin",
+      "result": "PASS"
+    },
+    {
+      "name": "restock 10 to 13",
+      "result": "PASS"
+    },
+    {
+      "name": "new book created",
+      "result": "PASS"
+    },
+    {
+      "name": "GET /admin/orders",
+      "result": "PASS"
+    },
+    {
+      "name": "admin sees completed order",
+      "result": "PASS"
+    },
+    {
+      "name": "GET /books?q=Domain-Driven",
+      "result": "PASS"
+    },
+    {
+      "name": "new book searchable",
+      "result": "PASS"
+    }
+  ],
+  "bookId": "bd39819d-0dc3-435f-a7c6-6f961fdb0123",
+  "pass": 18
+}

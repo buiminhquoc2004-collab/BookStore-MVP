@@ -1,0 +1,29 @@
+{
+  "time": "2026-11-27T06:22:51.698Z",
+  "checks": [
+    {
+      "name": "created book persisted after restart",
+      "result": "PASS"
+    },
+    {
+      "name": "guest redirected to login",
+      "result": "PASS"
+    },
+    {
+      "name": "Clean Code stock 13 persisted",
+      "result": "PASS"
+    },
+    {
+      "name": "duplicate ISBN rejected",
+      "result": "PASS"
+    },
+    {
+      "name": "POST without CSRF token rejected",
+      "result": "PASS"
+    },
+    {
+      "name": "order persisted after restart",
+      "result": "PASS"
+    }
+  ]
+}

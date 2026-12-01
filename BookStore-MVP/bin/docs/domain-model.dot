@@ -1,0 +1,19 @@
+digraph Domain {
+ graph [rankdir=TB, bgcolor="white", pad=0.2, nodesep=0.4, ranksep=0.65];
+ node [shape=record,fontname="DejaVu Sans",fontsize=11,color="#343434",style=filled,fillcolor="white"];
+ edge [fontname="DejaVu Sans",fontsize=9,color="#333333"];
+ Book [label="Book|ISBN : String\ltitle : String\lauthor : String\lgenre : String\lprice : Money\l"];
+ Stock [label="StockItem|quantity : Integer\l"];
+ User [label="CustomerAccount|username : String\lroles : Set\l"];
+ Cart [label="Cart|session cart\l"];
+ CartItem [label="CartItem|quantity : Integer\l"];
+ Order [label="Order|createdAt : DateTime\lstatus : OrderStatus\ltotal : Money\l"];
+ Line [label="OrderLine|productId\lproductName snapshot\lquantity\lprice snapshot\l"];
+ Book -> Stock [dir=none,taillabel="1",headlabel="1",label="stock of"];
+ User -> Order [dir=none,taillabel="1",headlabel="0..*",label="places"];
+ User -> Cart [dir=none,taillabel="1",headlabel="0..1",label="uses"];
+ Cart -> CartItem [dir=both,arrowtail=diamond,arrowhead=none,taillabel="1",headlabel="0..*"];
+ CartItem -> Book [dir=none,taillabel="0..*",headlabel="1",label="refers to"];
+ Order -> Line [dir=both,arrowtail=diamond,arrowhead=none,taillabel="1",headlabel="1..*"];
+ Line -> Book [style=dashed,label="product identifier",arrowhead=vee];
+}
